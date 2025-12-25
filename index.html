@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Biology Paper-2 Mock Test - Part 8</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff5f8; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #ad1457, #d81b60); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #fce4ec; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f8bbd0; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #ad1457; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff5f8; border-color: #ad1457; }
+        #submit-btn { width: 100%; padding: 15px; background: #ad1457; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #ad1457; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #ad1457; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Biology Paper-2: Part 8</h1>
+        <p>Sense Organs (జ్ఞానేంద్రియాలు) - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #ad1457; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #ad1457;">Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Which part of the eye is responsible for giving it its distinct color? | కంటికి రంగును ఇచ్చే భాగం ఏది?", options: ["Cornea | స్వచ్ఛ పటలం", "Iris | నల్లపాప/ఐరిస్", "Retina | నేత్ర పటలం", "Lens | కటకం"], correct: 1 },
+        { q: "2. A person can see nearby objects clearly but not distant ones. What is this defect? | ఒక వ్యక్తి దగ్గరి వస్తువులను చూడగలడు కానీ దూరపు వస్తువులను చూడలేడు. ఈ దోషం ఏమిటి?", options: ["Hypermetropia | దూరదృష్టి", "Myopia | హ్రస్వదృష్టి", "Presbyopia | చత్వారం", "Cataract | శుక్లం"], correct: 1 },
+        { q: "3. Which cells in the retina help in seeing colors? | నేత్ర పటలంలోని ఏ కణాలు రంగులను గుర్తించడానికి సహాయపడతాయి?", options: ["Rods | దండాలు", "Cones | శంకువులు", "Bipolar cells", "Ganglion cells"], correct: 1 },
+        { q: "4. The auditory receptors are located in which part of the ear? | వినికిడి గ్రాహకాలు చెవిలోని ఏ భాగంలో ఉంటాయి?", options: ["Pinna | చెవి దొప్ప", "Tympanum | కర్ణభేరి", "Cochlea | కర్ణావర్తం", "Eustachian tube"], correct: 2 },
+        { q: "5. Night blindness is caused by the deficiency of: | రేచీకటి దేని లోపం వల్ల వస్తుంది?", options: ["Vitamin C", "Vitamin A (Retinol) | విటమిన్ 'ఎ'", "Vitamin D", "Vitamin K"], correct: 1 },
+        { q: "6. Which part of the tongue is sensitive to 'Bitter' taste? | నాలుకలోని ఏ భాగం 'చేదు' రుచిని గ్రహిస్తుంది?", options: ["Tip | కొన భాగం", "Sides | పార్శ్వ భాగాలు", "Back | వెనుక భాగం", "Center | మధ్య భాగం"], correct: 2 },
+        { q: "7. The specialized receptors for 'Smell' are: | వాసనను గుర్తించే ప్రత్యేక గ్రాహకాలను ఏమంటారు?", options: ["Photoreceptors", "Phonoreceptors", "Olfactory receptors | ఘ్రాణ గ్రాహకాలు", "Gustatory receptors"], correct: 2 },
+        { q: "8. What is the outermost layer of the skin called? | చర్మం యొక్క వెలుపలి పొరను ఏమంటారు?", options: ["Dermis | చర్మం", "Epidermis | బాహ్య చర్మం", "Melanin", "Adipose layer"], correct: 1 },
+        { q: "9. Which pigment determines the skin color in humans? | మానవుని చర్మ రంగును నిర్ణయించే వర్ణద్రవ్యం ఏది?", options: ["Hemoglobin", "Melanin | మెలనిన్", "Chlorophyll", "Carotene"], correct: 1 },
+        { q: "10. Eustachian tube connects the middle ear with: | యూస్టాచియన్ నాళం మధ్య చెవిని దేనితో కలుపుతుంది?", options: ["Brain", "Pharynx | గ్రసని", "Nose", "Outer ear"], correct: 1 },
+        { q: "11. 'Blind spot' in the eye is the area where: | కంటిలోని 'అంధ చుక్క' (Blind spot) వద్ద ఏమి జరుగుతుంది?", options: ["Vision is sharpest", "No image is formed | ప్రతిబింబం ఏర్పడదు", "Only rods are present", "Color vision occurs"], correct: 1 },
+        { q: "12. The window of the eye through which light enters is: | కంటిలోకి కాంతి ప్రవేశించే కిటికీ వంటి భాగం:", options: ["Pupil", "Cornea | స్వచ్ఛ పటలం", "Sclera", "Choroid"], correct: 1 },
+        { q: "13. Which instrument is used to check hearing ability? | వినికిడి సామర్థ్యాన్ని పరీక్షించడానికి ఉపయోగించే పరికరం?", options: ["Sphygmomanometer", "Audiometer | ఆడియోమీటర్", "Ophthalmoscope", "Stethoscope"], correct: 1 },
+        { q: "14. Gustatory receptors are responsible for: | రుచి గ్రాహకాలు (Gustatory receptors) దేనిని గుర్తిస్తాయి?", options: ["Smell", "Taste | రుచి", "Touch", "Light"], correct: 1 },
+        { q: "15. Smallest bone in the human body (Stapes) is found in: | మానవ శరీరంలో అతి చిన్న ఎముక (స్టేపిస్) ఎక్కడ ఉంటుంది?", options: ["Nose", "Middle Ear | మధ్య చెవి", "Internal Ear", "Finger"], correct: 1 },
+        { q: "16. Tears are produced by: | కన్నీళ్లు ఏ గ్రంథుల ద్వారా ఉత్పత్తి అవుతాయి?", options: ["Sebaceous glands", "Lacrimal glands | లాక్రిమల్ గ్రంథులు", "Salivary glands", "Sweat glands"], correct: 1 },
+        { q: "17. Which sense organ is called the 'Sense of touch'? | ఏ జ్ఞానేంద్రియాన్ని 'స్పర్శేంద్రియం' అని పిలుస్తారు?", options: ["Eye", "Skin | చర్మం", "Tongue", "Ear"], correct: 1 },
+        { q: "18. Semi-circular canals in the ear help in: | చెవిలోని అర్ధవృత్తాకార కుల్యలు దేనికి సహాయపడతాయి?", options: ["Hearing sounds", "Maintaining body balance | శరీర సమతుల్యత", "Directing sound waves", "None"], correct: 1 },
+        { q: "19. The image formed on the Retina is: | నేత్ర పటలంపై ఏర్పడే ప్రతిబింబం ఎలా ఉంటుంది?", options: ["Real and Inverted | నిజ మరియు తలక్రిందుల ప్రతిబింబం", "Virtual and Erect", "Real and Erect", "None"], correct: 0 },
+        { q: "20. 'Trachoma' is a disease related to: | 'ట్రాకోమా' దేనికి సంబంధించిన వ్యాధి?", options: ["Ears", "Eyes | కళ్ళు", "Skin", "Tongue"], correct: 1 },
+        { q: "21. Concave lens is used to correct: | పుటాకార కటకాన్ని ఏ దోష నివారణకు ఉపయోగిస్తారు?", options: ["Myopia | హ్రస్వదృష్టి", "Hypermetropia | దూరదృష్టి", "Presbyopia", "Astigmatism"], correct: 0 },
+        { q: "22. The fluid present in the front of the eye lens is: | కంటి కటకానికి ముందు ఉండే ద్రవం ఏది?", options: ["Vitreous humor", "Aqueous humor | నేత్రోదక ద్రవం", "Lymph", "Plasma"], correct: 1 },
+        { q: "23. Sebaceous glands in the skin produce: | చర్మంలోని సెబేషియస్ గ్రంథులు దేనిని ఉత్పత్తి చేస్తాయి?", options: ["Sweat | చెమట", "Sebum (Oil) | సెబమ్ (నూనె వంటి పదార్థం)", "Tears", "Saliva"], correct: 1 },
+        { q: "24. Rhodopsin pigment is found in: | రొడాప్సిన్ అనే వర్ణద్రవ్యం ఎక్కడ ఉంటుంది?", options: ["Cones", "Rods | దండాలు", "Iris", "Lens"], correct: 1 },
+        { q: "25. Which part of the ear acts as a sound collector? | చెవిలోని ఏ భాగం ధ్వని తరంగాలను సేకరిస్తుంది?", options: ["Ear drum", "Pinna | చెవి దొప్ప", "Ossicles", "Cochlea"], correct: 1 },
+        { q: "26. 'Fungiform papillae' are found on: | 'ఫంగిఫార్మ్ పాపిల్లే' ఎక్కడ ఉంటాయి?", options: ["Skin", "Tongue | నాలుక", "Nose", "Eye"], correct: 1 },
+        { q: "27. Feeling of 'Pain' is detected by: | 'నొప్పి'ని గుర్తించే గ్రాహకాలు ఏవి?", options: ["Thermoreceptors", "Nociceptors | నోసిసెప్టార్లు", "Mechanoreceptors", "Photoreceptors"], correct: 1 },
+        { q: "28. Convex lens is used to correct: | కుంభాకార కటకాన్ని ఏ దోష నివారణకు ఉపయోగిస్తారు?", options: ["Myopia", "Hypermetropia | దూరదృష్టి", "Night blindness", "None"], correct: 1 },
+        { q: "29. Melanin production increases when exposed to: | చర్మం దేనికి గురైనప్పుడు మెలనిన్ ఉత్పత్తి పెరుగుతుంది?", options: ["Cold water", "Sunlight | సూర్యరశ్మి", "Darkness", "Wind"], correct: 1 },
+        { q: "30. The opening in the center of the Iris is: | ఐరిస్ మధ్యలో ఉండే రంధ్రాన్ని ఏమంటారు?", options: ["Cornea", "Pupil | కనుపాప", "Sclera", "Retina"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
